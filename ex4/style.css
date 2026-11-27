@@ -1,0 +1,341 @@
+/* Base Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    padding: 20px;
+}
+
+.box {
+    max-width: 620px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #999;
+    padding: 25px;
+    border-radius: 8px; /* Slightly rounded corners for a modern look */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    font-size: 22px;
+    text-transform: uppercase;
+    color: #333;
+}
+
+h2 {
+    font-size: 18px;
+    margin-top: 25px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+}
+
+p {
+    font-size: 15px;
+    color: #444;
+}
+
+.options {
+    margin-bottom: 15px;
+}
+
+label {
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+select {
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    width: 100%;
+    max-width: 200px;
+}
+
+/* Stage and Cupboard Layout */
+.stage {
+    border: 2px dashed #bbb;
+    background: #eef1f3;
+    padding: 25px;
+    text-align: center;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.cupboard {
+    display: none;
+    position: relative;
+    width: 300px;
+    height: 240px;
+    margin: auto;
+    border: 4px solid #7a5c2e;
+    background: #c4a26d;
+    box-sizing: border-box;
+}
+
+.grid {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.shelf {
+    flex: 1;
+    display: flex;
+}
+
+.rack {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #7a5c2e;
+    background: #d9bd8c;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Doors */
+.door {
+    display: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background: rgba(150, 195, 215, 0.6);
+    border: 2px solid #5b5b5b;
+    box-sizing: border-box;
+    transition: all 0.4s ease;
+}
+
+.door.left { left: 0; }
+.door.right { right: 0; }
+
+.door::after {
+    content: "";
+    position: absolute;
+    top: 48%;
+    right: 5px;
+    width: 12px;
+    height: 4px;
+    background: #444;
+    border-radius: 2px;
+}
+
+
+
+/* Refactored from BP_Exp_1.html */
+#userInfo {
+    background: #d4edda;
+    color: #155724;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: none;
+    border: 1px solid #c3e6cb;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#userInfo p {
+    margin: 0;
+}
+
+#logoutBtn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+#logoutBtn:hover, .remove-btn:hover, #deleteConfigBtn:hover {
+    background: #c82333 !important;
+}
+
+.styled-input {
+    padding: 5px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#alterSection {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff3cd;
+    border: 1px solid #ffeeba;
+    border-radius: 8px;
+}
+
+.alter-title {
+    margin-top: 0;
+    color: #856404;
+    font-weight: bold;
+}
+
+#editNameInput {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#addDetailBtn {
+    padding: 8px 15px;
+    margin-top: 10px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#addDetailBtn:hover {
+    background: #5a6268;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#updateConfigBtn {
+    background: #28a745;
+    color: white;
+}
+
+#updateConfigBtn:hover {
+    background: #218838;
+}
+
+#alterSchemaBtn {
+    background: #ffc107;
+    color: black;
+}
+
+#alterSchemaBtn:hover {
+    background: #e0a800;
+}
+
+#deleteConfigBtn {
+    background: #dc3545;
+    color: white;
+}
+
+.detail-field {
+    margin-bottom: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.detail-field input {
+    flex: 1;
+    padding: 5px;
+}
+
+.remove-btn {
+    padding: 5px;
+    background: #ff4c4c;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+/* Interactive Logic for Doors (restored) */
+.box:has(option[value="liftup"]:checked) .rack { 
+    position: relative; cursor: pointer;
+}
+.box:has(option[value="liftup"]:checked) .rack::before {
+    content: ""; position: absolute; inset: 0; background: rgba(150,195,215,0.45); border-top: 3px solid #444; transition: transform 0.4s ease; z-index: 1;
+}
+.box:has(option[value="liftup"]:checked) .rack.opened::before {
+    transform: translateY(-100%);
+}
+.box:has(option[value="liftup"]:checked) .rack::after {
+    content: "\2191"; color: #33566b; font-weight: bold; position: relative; z-index: 2; transition: opacity 0.4s ease;
+}
+.box:has(option[value="liftup"]:checked) .rack.opened::after {
+    opacity: 0;
+}
+
+.box:has(option[value="sliding"]:checked) .door, .box:has(option[value="openclose"]:checked) .door {
+    display: block; cursor: pointer;
+}
+.box:has(option[value="sliding"]:checked) .door.left.opened {
+    left: 48%;
+}
+.box:has(option[value="sliding"]:checked) .door.right.opened {
+    right: 48%;
+}
+.box:has(option[value="openclose"]:checked) .door.opened {
+    width: 8%;
+}
+
+/* Unified Project Navigation Bar */
+.project-nav-bar {
+    max-width: 620px;
+    margin: 0 auto 15px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #999;
+    border-radius: 8px;
+    padding: 10px 18px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+    box-sizing: border-box;
+}
+
+.nav-brand {
+    font-size: 13.5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.nav-tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-tab {
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #444;
+    background: #f0f2f5;
+    transition: all 0.2s ease;
+    border: 1px solid #d0d7de;
+}
+
+.nav-tab:hover {
+    background: #e2e8f0;
+    color: #000;
+}
+
+.nav-tab.active {
+    background: #0070f3;
+    color: #ffffff;
+    border-color: #0056b3;
+}

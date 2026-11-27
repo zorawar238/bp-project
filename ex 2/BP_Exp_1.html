@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+    <!-- Link to the external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Unified Project Navigation Bar (Same Link, Same Project) -->
+    <div class="project-nav-bar">
+        <span class="nav-brand">Library Resource Management System</span>
+        <div class="nav-tabs">
+            <a href="/ex2/BP_Exp_1.html" class="nav-tab active">Exp 1 &amp; 2 (HTML/JS)</a>
+            <a href="/ex3/BP_Exp_1.html" class="nav-tab">Exp 3 (Express Alter)</a>
+            <a href="/ex4/BP_Exp_1.html" class="nav-tab">Exp 4 (React JSX &amp; Count)</a>
+        </div>
+    </div>
+
+    <div class="box">
+        <h1>Library Management System</h1>
+        
+        <div id="userInfo" style="background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: none; border: 1px solid #c3e6cb; align-items: center; justify-content: space-between;">
+            <p style="margin: 0;"><strong>Welcome, <span id="displayUserName"></span>!</strong> (User ID: <span id="displayUserId"></span>)</p>
+            <button id="logoutBtn" style="background: #dc3545; color: white; border: none; border-radius: 5px; padding: 8px 15px; cursor: pointer; font-weight: bold; transition: background 0.3s;">Logout</button>
+        </div>
+        
+        <p><b>Please enter the following :-</b></p>
+        
+        <p>1) The no. of racks in the cupboard</p>
+        <div class="options">
+            <input type="number" id="racksInput" min="1" max="6" placeholder="Enter no. of racks" style="padding: 5px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+
+        <p>2) The no. of shelves in the cupboard</p>
+        <div class="options">
+            <input type="number" id="shelvesInput" min="1" max="6" placeholder="Enter no. of shelves" style="padding: 5px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+
+        <p>3) The type of doors to be installed</p>
+        <select id="doors">
+            <option value="">-- select --</option>
+            <option value="liftup">Lift up</option>
+            <option value="sliding">Sliding</option>
+            <option value="openclose">Open / Close</option>
+        </select>
+
+        <h2>Simulated Projection</h2>
+        <div class="stage">
+            <div class="cupboard">
+                <div class="grid">
+                    <!-- 5 shelves with 5 racks each -->
+                    <div class="shelf"><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div></div>
+                    <div class="shelf"><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div></div>
+                    <div class="shelf"><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div></div>
+                    <div class="shelf"><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div></div>
+                    <div class="shelf"><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div></div>
+                </div>
+                <div class="door left"></div>
+                <div class="door right"></div>
+            </div>
+            <p>Front view of the cupboard</p>
+        </div>
+        
+        <button id="saveConfigBtn" style="width: 100%; padding: 15px; margin-top: 25px; background: #4facfe; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background 0.3s;">Save Configuration</button>
+    </div>
+
+    <script>
+        // Check for logged-in user data from localStorage
+        const userDataString = localStorage.getItem('libraryUser');
+        if (userDataString) {
+            try {
+                const userData = JSON.parse(userDataString);
+                if (userData.name && userData.userId) {
+                    document.getElementById('displayUserName').textContent = userData.name;
+                    document.getElementById('displayUserId').textContent = userData.userId;
+                    document.getElementById('userInfo').style.display = 'flex';
+                }
+                if (userData.cupboardConfig) {
+                    document.getElementById('racksInput').value = userData.cupboardConfig.racks || '';
+                    document.getElementById('shelvesInput').value = userData.cupboardConfig.shelves || '';
+                    document.getElementById('doors').value = userData.cupboardConfig.doors || '';
+                }
+            } catch (e) {
+                console.error("Error parsing user data");
+            }
+        }
+
+        // Simulation Logic
+        const racksInput = document.getElementById('racksInput');
+        const shelvesInput = document.getElementById('shelvesInput');
+        const doorsSelect = document.getElementById('doors');
+        const cupboard = document.querySelector('.cupboard');
+        const grid = document.querySelector('.grid');
+
+        function updateSimulation() {
+            let numRacks = parseInt(racksInput.value);
+            let numShelves = parseInt(shelvesInput.value);
+            const doorType = doorsSelect.value;
+            
+            // Restrict maximum to 6 even if typed manually
+            if (numRacks > 6) { numRacks = 6; racksInput.value = 6; }
+            if (numShelves > 6) { numShelves = 6; shelvesInput.value = 6; }
+
+            if (!isNaN(numRacks) || !isNaN(numShelves)) {
+                cupboard.style.display = 'block';
+                let r = isNaN(numRacks) ? 1 : numRacks;
+                let s = isNaN(numShelves) ? 1 : numShelves;
+                let gridHtml = '';
+                for (let i = 0; i < s; i++) {
+                    gridHtml += '<div class="shelf">';
+                    for (let j = 0; j < r; j++) {
+                        gridHtml += '<div class="rack"></div>';
+                    }
+                    gridHtml += '</div>';
+                }
+                grid.innerHTML = gridHtml;
+            } else {
+                cupboard.style.display = 'none';
+            }
+        }
+
+        racksInput.addEventListener('input', updateSimulation);
+        shelvesInput.addEventListener('input', updateSimulation);
+        doorsSelect.addEventListener('change', updateSimulation);
+
+        // Run once on load in case there are pre-filled values
+        updateSimulation();
+
+        // Restored Interactive Door Logic
+        grid.addEventListener('click', function(e) {
+            if (doorsSelect.value === 'liftup' && e.target.classList.contains('rack')) {
+                e.target.classList.toggle('opened');
+            }
+        });
+
+        document.querySelectorAll('.door').forEach(door => {
+            door.addEventListener('click', function() {
+                this.classList.toggle('opened');
+            });
+        });
+
+        // Save Configuration Logic
+        document.getElementById('saveConfigBtn').addEventListener('click', function() {
+            const numRacks = racksInput.value;
+            const numShelves = shelvesInput.value;
+            const doorType = doorsSelect.value;
+            
+            if (!numRacks || !numShelves || !doorType) {
+                alert('Please enter the number of racks, shelves, and select a door type before saving.');
+                return;
+            }
+
+            // Get existing user data from login
+            let userData = {};
+            const savedDataString = localStorage.getItem('libraryUser');
+            if (savedDataString) {
+                try {
+                    userData = JSON.parse(savedDataString);
+                } catch(e) {}
+            }
+
+            // Add cupboard config
+            userData.cupboardConfig = {
+                racks: parseInt(numRacks),
+                shelves: parseInt(numShelves),
+                doors: doorType,
+                savedAt: new Date().toISOString()
+            };
+
+            const updatedJson = JSON.stringify(userData, null, 2);
+            
+            // Update local storage
+            localStorage.setItem('libraryUser', updatedJson);
+
+            // Send to server to overwrite user_data.json
+            fetch('/save-user', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: updatedJson
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert('Success! Your layout configuration has been saved to the JSON file.');
+            })
+            .catch(err => {
+                console.error(err);
+                alert('Error saving to file. Make sure the Node.js server is running.');
+            });
+        });
+
+        // Logout Logic
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            // Remove user from localStorage
+            localStorage.removeItem('libraryUser');
+            // Redirect to login page
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

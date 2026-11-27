@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+    <!-- Link to the external CSS file -->
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <div class="box">
+        <h1>Library Management System</h1>
+        
+        <p><b>Please enter the following :-</b></p>
+        
+        <p>1) The no. of racks in the cupboard</p>
+        <div class="options">
+            <input type="radio" name="racks" id="r1" checked><label for="r1">1</label>
+            <input type="radio" name="racks" id="r2"><label for="r2">2</label>
+            <input type="radio" name="racks" id="r3"><label for="r3">3</label>
+            <input type="radio" name="racks" id="r4"><label for="r4">4</label>
+            <input type="radio" name="racks" id="r5"><label for="r5">5</label>
+        </div>
+
+        <p>2) The no. of shelves in the cupboard</p>
+        <div class="options">
+            <input type="radio" name="shelves" id="s1" checked><label for="s1">1</label>
+            <input type="radio" name="shelves" id="s2"><label for="s2">2</label>
+            <input type="radio" name="shelves" id="s3"><label for="s3">3</label>
+            <input type="radio" name="shelves" id="s4"><label for="s4">4</label>
+            <input type="radio" name="shelves" id="s5"><label for="s5">5</label>
+        </div>
+
+        <p>3) The type of doors to be installed</p>
+        <select id="doors">
+            <option value="">-- select --</option>
+            <option value="liftup">Lift up</option>
+            <option value="sliding">Sliding</option>
+            <option value="openclose">Open / Close</option>
+        </select>
+
+        <h2>Simulated Projection</h2>
+        <div class="stage">
+            <div class="cupboard">
+                <div class="grid">
+                    <!-- 5 shelves with 5 racks each -->
+                    <div class="shelf"><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div></div>
+                    <div class="shelf"><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div></div>
+                    <div class="shelf"><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div></div>
+                    <div class="shelf"><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div></div>
+                    <div class="shelf"><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div><div class="rack"></div></div>
+                </div>
+                <div class="door left"></div>
+                <div class="door right"></div>
+            </div>
+            <p>Front view of the cupboard</p>
+        </div>
+    </div>
+    <script>
+        // Toggle the 'opened' class when clicking on a sliding/open-close door
+        document.querySelectorAll('.door').forEach(door => {
+            door.addEventListener('click', function() {
+                this.classList.toggle('opened');
+            });
+        });
+
+        // Toggle the 'opened' class when clicking on a lift-up rack glass
+        document.querySelectorAll('.rack').forEach(rack => {
+            rack.addEventListener('click', function() {
+                if (document.getElementById('doors').value === 'liftup') {
+                    this.classList.toggle('opened');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

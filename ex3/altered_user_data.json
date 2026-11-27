@@ -1,0 +1,77 @@
+[
+  {
+    "name": "kumar",
+    "userId": "USR-25179",
+    "loginTime": "2026-10-01T08:48:37.684Z",
+    "cupboardConfig": {
+      "racks": 4,
+      "shelves": 6,
+      "doors": "sliding",
+      "additionalDetails": {
+        "email": "nishantkr"
+      },
+      "savedAt": "2026-10-01T08:53:48.955Z"
+    },
+    "alteredAt": "2026-10-01T08:53:48.962Z"
+  },
+  {
+    "name": "nk",
+    "userId": "USR-6vzcc3c",
+    "loginTime": "2026-10-05T19:30:10.430Z",
+    "cupboardConfig": {
+      "racks": 4,
+      "shelves": 2,
+      "doors": "liftup",
+      "additionalDetails": {},
+      "savedAt": "2026-10-05T19:31:14.891Z"
+    },
+    "alteredAt": "2026-10-05T19:31:14.894Z"
+  },
+  {
+    "name": "lol",
+    "userId": "USR-xpf1bre",
+    "loginTime": "2026-10-05T19:40:25.348Z",
+    "cupboardConfig": {
+      "racks": 3,
+      "shelves": 5,
+      "doors": "liftup",
+      "additionalDetails": {
+        "123": "1313"
+      },
+      "savedAt": "2026-10-05T19:43:34.412Z"
+    },
+    "alteredAt": "2026-10-05T19:43:34.415Z"
+  },
+  {
+    "name": "pk",
+    "userId": "USR-08p2qlb",
+    "loginTime": "2026-11-19T07:02:12.237Z",
+    "cupboardConfig": {
+      "racks": 3,
+      "shelves": 3,
+      "doors": "sliding",
+      "additionalDetails": {
+        "gqg": "352232",
+        "rqr": "234q5v",
+        "fū": "r4mn76"
+      },
+      "savedAt": "2026-11-19T07:04:32.814Z"
+    },
+    "alteredAt": "2026-11-19T07:04:32.816Z"
+  },
+  {
+    "name": "nk",
+    "userId": "USR-gpnqxdu",
+    "loginTime": "2026-11-19T07:04:57.776Z",
+    "cupboardConfig": {
+      "racks": 6,
+      "shelves": 3,
+      "doors": "sliding",
+      "additionalDetails": {
+        "3bq": "nbs"
+      },
+      "savedAt": "2026-11-19T07:05:33.853Z"
+    },
+    "alteredAt": "2026-11-19T07:05:33.855Z"
+  }
+]

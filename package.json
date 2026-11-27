@@ -1,0 +1,13 @@
+{
+  "name": "library-resource-management",
+  "version": "1.0.0",
+  "description": "Unified Library Resource Management System across Lab Experiments 1-4",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node ex4/test_runner.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
